@@ -1,0 +1,128 @@
+.loading-overlay {
+    position: fixed;
+    z-index: 2000;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: rgb(18 34 25 / 0%)    ;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.loading-overlay-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    color: #104c3b;
+    font-size: 16px;
+    font-weight: 650;
+    /* text-shadow: 0 1px 3px rgb(0 0 0 / 35%); */
+}
+
+.loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #dfece2;
+    border-top-color: #104c3b;
+    border-radius: 50%;
+    animation: loading-spinner-rotate 750ms linear infinite;
+}
+
+.feedback-toast-region {
+    position: fixed;
+    z-index: 2100;
+    top: 20px;
+    right: 20px;
+    display: grid;
+    width: min(420px, calc(100vw - 32px));
+    gap: 10px;
+}
+
+.feedback-toast {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) 30px;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 14px;
+    border: 1px solid #dce8df;
+    border-left: 4px solid #27834b;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 12px 36px rgb(20 40 28 / 18%);
+    animation: feedback-toast-in 180ms ease-out;
+}
+
+.feedback-toast.is-error {
+    border-color: #f0d7d4;
+    border-left-color: #c33d32;
+}
+
+.feedback-toast-icon {
+    color: #27834b;
+    font-size: 20px;
+}
+
+.feedback-toast.is-error .feedback-toast-icon {
+    color: #c33d32;
+}
+
+.feedback-toast p {
+    margin: 0;
+    color: #293a30;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.feedback-toast button {
+    display: grid;
+    width: 30px;
+    height: 30px;
+    place-items: center;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: #69766d;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.feedback-toast button:hover {
+    background: #f1f4f1;
+}
+
+@keyframes loading-spinner-rotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes feedback-toast-in {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 520px) {
+    .feedback-toast-region {
+        top: 12px;
+        right: 12px;
+        width: calc(100vw - 24px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .loading-spinner {
+        animation-duration: 1.8s;
+    }
+
+    .feedback-toast {
+        animation: none;
+    }
+}

@@ -1,0 +1,492 @@
+.delivery-area-admin-page {
+    width: min(100%, 1220px);
+    margin: 0 auto;
+    padding: 14px 0 42px;
+}
+
+.delivery-area-admin-heading,
+.delivery-area-admin-table-heading,
+.delivery-area-admin-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.delivery-area-admin-heading {
+    margin-bottom: 28px;
+}
+
+.delivery-area-admin-heading h1 {
+    margin: 0;
+    color: #104c3b;
+    font-size: clamp(26px, 3vw, 34px);
+    font-weight: 650;
+}
+
+.delivery-area-admin-heading p {
+    margin: 8px 0 0;
+    color: #75817a;
+    font-size: 14px;
+}
+
+.delivery-area-admin-primary-button,
+.delivery-area-admin-secondary-button {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 0 17px;
+    border: 0;
+    border-radius: 9px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.delivery-area-admin-primary-button {
+    background: #104c3b;
+    color: #fff;
+}
+
+.delivery-area-admin-primary-button:hover:not(:disabled) {
+    transform: translateY(-1px);
+    background: #0c3d30;
+    color: #fff;
+}
+
+.delivery-area-admin-primary-button span {
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.delivery-area-admin-secondary-button {
+    border: 1px solid #e1e8e2;
+    background: #fff;
+    color: #40564a;
+}
+
+.delivery-area-admin-secondary-button:hover:not(:disabled) {
+    background: #f3f7f3;
+    color: #104c3b;
+}
+
+.delivery-area-admin-table-card,
+.delivery-area-admin-form-card,
+.delivery-area-admin-error {
+    overflow: hidden;
+    border: 1px solid #e9eee9;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 8px 28px rgb(25 55 38 / 4%);
+}
+
+.delivery-area-admin-table-heading {
+    flex-wrap: wrap;
+    padding: 18px 22px;
+    border-bottom: 1px solid #edf0ed;
+}
+
+.delivery-area-admin-search,
+.delivery-area-admin-filter {
+    display: flex;
+    min-height: 42px;
+    align-items: center;
+    border: 1px solid #e1e8e2;
+    border-radius: 9px;
+    background: #fff;
+    color: #89938c;
+}
+
+.delivery-area-admin-search {
+    width: min(100%, 390px);
+    gap: 9px;
+    padding: 0 12px;
+}
+
+.delivery-area-admin-search:focus-within,
+.delivery-area-admin-filter:focus-within {
+    border-color: #4a8a6e;
+    box-shadow: 0 0 0 3px rgb(16 76 59 / 8%);
+}
+
+.delivery-area-admin-search input,
+.delivery-area-admin-filter select {
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #23332d;
+    font: inherit;
+    font-size: 13px;
+}
+
+.delivery-area-admin-search input::placeholder {
+    color: #98a29c;
+}
+
+.delivery-area-admin-filter {
+    width: 150px;
+    padding: 0 10px;
+}
+
+.delivery-area-admin-filter select {
+    cursor: pointer;
+}
+
+.delivery-area-admin-count {
+    margin-left: auto;
+    color: #8a958e;
+    font-size: 12px;
+}
+
+.delivery-area-admin-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+}
+
+.delivery-area-admin-table-scroll {
+    overflow-x: auto;
+}
+
+.delivery-area-admin-table {
+    width: 100%;
+    min-width: 1040px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.delivery-area-admin-table th,
+.delivery-area-admin-table td {
+    padding: 14px 15px;
+    border-bottom: 1px solid #f0f2f0;
+    color: #657269;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.delivery-area-admin-table th {
+    background: #fafbfa;
+    color: #75817a;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.delivery-area-admin-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.delivery-area-admin-id {
+    color: #596a60;
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.delivery-area-admin-name,
+.delivery-area-admin-subtext {
+    display: block;
+}
+
+.delivery-area-admin-name {
+    color: #273b30;
+    font-weight: 700;
+}
+
+.delivery-area-admin-subtext {
+    margin-top: 3px;
+    color: #8a958e;
+    font-size: 11px;
+}
+
+.delivery-area-admin-status {
+    display: inline-flex;
+    padding: 5px 9px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 750;
+    text-transform: capitalize;
+}
+
+.delivery-area-admin-status.is-active {
+    background: #eaf6ee;
+    color: #267343;
+}
+
+.delivery-area-admin-status.is-inactive {
+    background: #f1f2f1;
+    color: #747d76;
+}
+
+.delivery-area-admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.delivery-area-admin-action-button {
+    padding: 6px 8px;
+    border: 1px solid #dce8df;
+    border-radius: 7px;
+    background: #fff;
+    color: #104c3b;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.delivery-area-admin-action-button:hover:not(:disabled) {
+    background: #f0f6f1;
+}
+
+.delivery-area-admin-action-button.is-delete {
+    border-color: #f1d8d5;
+    color: #b33a30;
+}
+
+.delivery-area-admin-action-button.is-delete:hover:not(:disabled) {
+    background: #fff1ef;
+}
+
+.delivery-area-admin-action-button:disabled {
+    cursor: wait;
+    opacity: 0.55;
+}
+
+.delivery-area-admin-empty {
+    height: 180px;
+    text-align: center;
+}
+
+.delivery-area-admin-empty strong,
+.delivery-area-admin-empty span,
+.delivery-area-admin-empty a {
+    display: block;
+    margin: 5px;
+}
+
+.delivery-area-admin-empty strong {
+    color: #34443a;
+    font-size: 15px;
+}
+
+.delivery-area-admin-empty span {
+    color: #8a958e;
+}
+
+.delivery-area-admin-empty a {
+    color: #104c3b;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.delivery-area-admin-form-card {
+    padding: 27px;
+}
+
+.delivery-area-admin-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.delivery-area-admin-field {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 8px;
+    color: #34443a;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.delivery-area-admin-field input,
+.delivery-area-admin-field textarea {
+    width: 100%;
+    min-height: 43px;
+    padding: 10px 12px;
+    border: 1px solid #e1e8e2;
+    border-radius: 9px;
+    outline: 0;
+    background: #fff;
+    color: #23332d;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.delivery-area-admin-field textarea {
+    resize: vertical;
+}
+
+.delivery-area-admin-field input:focus,
+.delivery-area-admin-field textarea:focus {
+    border-color: #4a8a6e;
+    box-shadow: 0 0 0 3px rgb(16 76 59 / 8%);
+}
+
+.delivery-area-admin-field small {
+    color: #8a958e;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.delivery-area-admin-field-full {
+    grid-column: 1 / -1;
+}
+
+.delivery-area-admin-status-field {
+    justify-content: flex-start;
+}
+
+.delivery-area-admin-checkbox {
+    display: flex;
+    min-height: 43px;
+    align-items: center;
+    gap: 9px;
+    color: #4f6257;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.delivery-area-admin-checkbox input {
+    width: 17px;
+    min-height: 17px;
+    accent-color: #104c3b;
+}
+
+.delivery-area-admin-form-actions {
+    justify-content: flex-end;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #edf0ed;
+}
+
+.delivery-area-delete-backdrop {
+    position: fixed;
+    z-index: 1900;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgb(18 34 25 / 48%);
+    backdrop-filter: blur(4px);
+}
+
+.delivery-area-delete-dialog {
+    width: min(100%, 430px);
+    padding: 27px;
+    border: 1px solid #e9eee9;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 24px 70px rgb(0 0 0 / 22%);
+    text-align: center;
+}
+
+.delivery-area-delete-icon {
+    display: grid;
+    width: 52px;
+    height: 52px;
+    place-items: center;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    background: #fff1ef;
+    color: #b33a30;
+    font-size: 21px;
+}
+
+.delivery-area-delete-dialog h2 {
+    margin: 0;
+    color: #23332d;
+    font-size: 20px;
+    font-weight: 750;
+}
+
+.delivery-area-delete-dialog p {
+    margin: 10px 0 0;
+    color: #75817a;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.delivery-area-delete-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.delivery-area-admin-delete-confirm {
+    min-height: 44px;
+    padding: 0 17px;
+    border: 0;
+    border-radius: 9px;
+    background: #b33a30;
+    color: #fff;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.delivery-area-admin-delete-confirm:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.delivery-area-admin-error {
+    max-width: 620px;
+    margin: 40px auto;
+    padding: 27px;
+}
+
+.delivery-area-admin-error h1 {
+    margin: 0;
+    color: #104c3b;
+    font-size: 22px;
+}
+
+.delivery-area-admin-error p {
+    color: #75817a;
+}
+
+@media (max-width: 700px) {
+    .delivery-area-admin-page {
+        padding-right: 2px;
+        padding-left: 2px;
+    }
+
+    .delivery-area-admin-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .delivery-area-admin-form-card {
+        padding: 18px;
+    }
+
+    .delivery-area-admin-form-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .delivery-area-admin-field-full {
+        grid-column: auto;
+    }
+}

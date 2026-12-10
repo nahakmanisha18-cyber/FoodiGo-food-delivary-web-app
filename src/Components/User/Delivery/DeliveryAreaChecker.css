@@ -1,0 +1,177 @@
+.delivery-area-checker-form {
+    display: grid;
+    gap: 8px;
+}
+
+.delivery-area-checker-form > label {
+    color: #52665a;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.delivery-area-checker-input-row {
+    display: flex;
+    gap: 9px;
+}
+
+.delivery-area-checker-input-row input {
+    width: min(100%, 300px);
+    min-height: 43px;
+    padding: 9px 12px;
+    border: 1px solid #dfe7e1;
+    border-radius: 8px;
+    outline: none;
+    background: #fff;
+    color: #263b30;
+    font: inherit;
+    font-size: 14px;
+    letter-spacing: 0.06em;
+}
+
+.delivery-area-checker-input-row input:focus {
+    border-color: #4b9b70;
+    box-shadow: 0 0 0 3px rgb(75 155 112 / 13%);
+}
+
+.delivery-area-checker-input-row input[readonly] {
+    background: #f7faf7;
+    color: #52665a;
+}
+
+.delivery-area-checker-input-row button {
+    min-width: 88px;
+    min-height: 43px;
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 8px;
+    background: #104c3b;
+    color: #fff;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 750;
+    cursor: pointer;
+}
+
+.delivery-area-checker-input-row button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.delivery-area-checker-form small {
+    color: #8a958e;
+    font-size: 11px;
+}
+
+.delivery-area-checker-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 15px;
+    color: #64746a;
+    font-size: 12px;
+}
+
+.delivery-area-checker-spinner {
+    width: 17px;
+    height: 17px;
+    border: 2px solid #e1ebe4;
+    border-top-color: #ff641e;
+    border-radius: 50%;
+    animation: deliveryAreaSpin 700ms linear infinite;
+}
+
+.delivery-area-checker-error,
+.delivery-area-checker-unavailable,
+.delivery-area-checker-minimum {
+    margin: 14px 0 0;
+    color: #a84537;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.delivery-area-checker-unavailable {
+    padding: 11px 13px;
+    border: 1px solid #f1d4c7;
+    border-radius: 8px;
+    background: #fff5ef;
+}
+
+.delivery-area-checker-result {
+    margin-top: 15px;
+    padding: 14px;
+    border: 1px solid #dcebe0;
+    border-radius: 10px;
+    background: #f8fcf8;
+}
+
+.delivery-area-checker-result-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.delivery-area-checker-success-icon {
+    display: grid;
+    width: 31px;
+    height: 31px;
+    flex: 0 0 31px;
+    place-items: center;
+    border-radius: 50%;
+    background: #e2f4e8;
+    color: #188453;
+}
+
+.delivery-area-checker-result-heading > div {
+    display: grid;
+    gap: 3px;
+}
+
+.delivery-area-checker-result-heading strong {
+    color: #145a3b;
+    font-size: 13px;
+}
+
+.delivery-area-checker-result-heading span:last-child {
+    color: #718077;
+    font-size: 11px;
+}
+
+.delivery-area-checker-details {
+    display: grid;
+    gap: 7px;
+    margin: 13px 0 0 41px;
+    color: #66766d;
+    font-size: 11px;
+}
+
+.delivery-area-checker-details strong {
+    color: #35483d;
+}
+
+.delivery-area-checker-minimum {
+    margin-left: 41px;
+    color: #9c5b22;
+}
+
+@keyframes deliveryAreaSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 480px) {
+    .delivery-area-checker-input-row {
+        align-items: stretch;
+    }
+
+    .delivery-area-checker-input-row input {
+        min-width: 0;
+        flex: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .delivery-area-checker-spinner {
+        animation-duration: 1ms;
+    }
+}
