@@ -8,6 +8,7 @@ import Product from "@/lib/model/product";
 import ProductOption from "@/lib/model/productOption";
 import User from "@/lib/model/user";
 import { calculateDeliveryPricing } from "@/lib/deliveryPricing";
+import { createNotification } from "@/lib/createNotification";
 
 export class CheckoutError extends Error {
     constructor(message, status = 400) {
@@ -569,6 +570,28 @@ export const confirmRazorpayOrder = async (
 
     if (updatedOrder) {
         await clearOrderedItemsFromCart(updatedOrder);
+        try {
+            await Promise.all([
+                createNotification({
+                    userId: updatedOrder.user,
+                    orderId: updatedOrder._id,
+                    title: "Payment Successful",
+                    message: "Your payment for FoodiGo order has been completed successfully.",
+                    type: "payment",
+                    eventKey: `razorpay-payment-success:${updatedOrder._id}`,
+                }),
+                createNotification({
+                    userId: updatedOrder.user,
+                    orderId: updatedOrder._id,
+                    title: "Order Placed Successfully",
+                    message: "Your FoodiGo order has been placed successfully.",
+                    type: "order",
+                    eventKey: `razorpay-order-placed:${updatedOrder._id}`,
+                }),
+            ]);
+        } catch (notificationError) {
+            console.error("Razorpay success notifications failed:", notificationError);
+        }
         return updatedOrder;
     }
 
@@ -578,6 +601,28 @@ export const confirmRazorpayOrder = async (
         currentOrder.razorpayPaymentId === payment.id
     ) {
         await clearOrderedItemsFromCart(currentOrder);
+        try {
+            await Promise.all([
+                createNotification({
+                    userId: currentOrder.user,
+                    orderId: currentOrder._id,
+                    title: "Payment Successful",
+                    message: "Your payment for FoodiGo order has been completed successfully.",
+                    type: "payment",
+                    eventKey: `razorpay-payment-success:${currentOrder._id}`,
+                }),
+                createNotification({
+                    userId: currentOrder.user,
+                    orderId: currentOrder._id,
+                    title: "Order Placed Successfully",
+                    message: "Your FoodiGo order has been placed successfully.",
+                    type: "order",
+                    eventKey: `razorpay-order-placed:${currentOrder._id}`,
+                }),
+            ]);
+        } catch (notificationError) {
+            console.error("Razorpay retry notifications failed:", notificationError);
+        }
         return currentOrder;
     }
 

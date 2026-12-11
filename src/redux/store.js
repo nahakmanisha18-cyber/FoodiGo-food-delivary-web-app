@@ -10,6 +10,7 @@ import productOptionReducer from "./slice/productOptionSlice";
 import cartReducer from "./slice/cartSlice";
 import deliveryAreaReducer from "./slice/deliveryAreaSlice";
 import orderReducer from "./slice/orderSlice";
+import notificationReducer from "./slice/notificationSlice";
 
 
 export const store = configureStore({
@@ -25,5 +26,6 @@ export const store = configureStore({
         cartstore: cartReducer, 
         deliveryAreastore: deliveryAreaReducer,
         orderstore: orderReducer,
+        notificationstore: notificationReducer,
     },
 });

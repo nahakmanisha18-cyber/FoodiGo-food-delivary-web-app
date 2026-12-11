@@ -10,6 +10,7 @@ import {
     serializeOrder,
     validateCheckoutRequestId,
 } from "@/lib/orderCheckout";
+import { createNotification } from "@/lib/createNotification";
 
 export const runtime = "nodejs";
 
@@ -65,6 +66,18 @@ export async function POST(request) {
                 );
             }
             await clearOrderedItemsFromCart(order);
+            try {
+                await createNotification({
+                    userId: order.user,
+                    orderId: order._id,
+                    title: "Order Placed Successfully",
+                    message: "Your FoodiGo order has been placed with Cash on Delivery.",
+                    type: "order",
+                    eventKey: `cod-order-placed:${order._id}`,
+                });
+            } catch (notificationError) {
+                console.error("COD order notification failed:", notificationError);
+            }
             return NextResponse.json({
                 success: true,
                 message: "COD order already placed.",
@@ -117,6 +130,18 @@ export async function POST(request) {
         }
 
         await clearOrderedItemsFromCart(order);
+        try {
+            await createNotification({
+                userId: order.user,
+                orderId: order._id,
+                title: "Order Placed Successfully",
+                message: "Your FoodiGo order has been placed with Cash on Delivery.",
+                type: "order",
+                eventKey: `cod-order-placed:${order._id}`,
+            });
+        } catch (notificationError) {
+            console.error("COD order notification failed:", notificationError);
+        }
         return NextResponse.json(
             {
                 success: true,

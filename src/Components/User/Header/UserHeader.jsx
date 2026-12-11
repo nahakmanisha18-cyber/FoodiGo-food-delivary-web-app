@@ -5,6 +5,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useDispatch, useSelector } from "react-redux";
 import { getCart } from "@/redux/action/cartAction";
+import {
+    getAllNotifications,
+    markAllNotificationsAsRead,
+    markNotificationAsRead,
+} from "@/redux/action/notificationAction";
+import NotificationList from "@/Components/User/Notification/NotificationList";
 
 const pageTitles = {
     user: "Dashboard",
@@ -26,6 +32,10 @@ export default function UserHeader({
     const pathname = usePathname();
     const profile = useSelector((state) => state.userProfilestore.profile);
     const cartCount = useSelector((state) => state.cartstore.totalItems);
+    const notificationState = useSelector(
+        (state) => state.notificationstore
+    );
+    const [notificationOpen, setNotificationOpen] = useState(false);
     const currentUser = profile || user;
     const [imageFailed, setImageFailed] = useState(false);
     const routeName = pathname.split("/").filter(Boolean).pop() || "user";
@@ -38,6 +48,7 @@ export default function UserHeader({
 
     useEffect(() => {
         dispatch(getCart());
+        dispatch(getAllNotifications());
     }, [dispatch]);
 
     return (
@@ -65,6 +76,42 @@ export default function UserHeader({
             </label>
 
             <div className="user-site-header-actions">
+                <div className="user-site-notification-wrapper">
+                    <button
+                        className="user-site-icon-link"
+                        type="button"
+                        onClick={() => {
+                            setNotificationOpen((isOpen) => !isOpen);
+                            if (!notificationOpen) {
+                                dispatch(getAllNotifications());
+                            }
+                        }}
+                        aria-label={`Notifications${notificationState.unreadCount ? `, ${notificationState.unreadCount} unread` : ""}`}
+                        aria-expanded={notificationOpen}
+                        title="Notifications"
+                    >
+                        <i className="bi bi-bell" aria-hidden="true" />
+                        {notificationState.unreadCount > 0 && (
+                            <span className="user-site-notification-count">
+                                {notificationState.unreadCount > 99
+                                    ? "99+"
+                                    : notificationState.unreadCount}
+                            </span>
+                        )}
+                    </button>
+                    {notificationOpen && (
+                        <NotificationList
+                            notifications={notificationState.notifications}
+                            isLoading={notificationState.isLoading}
+                            onRead={(notificationId) =>
+                                dispatch(markNotificationAsRead(notificationId))
+                            }
+                            onReadAll={() =>
+                                dispatch(markAllNotificationsAsRead())
+                            }
+                        />
+                    )}
+                </div>
                 <button
                     className="user-site-icon-link"
                     type="button"

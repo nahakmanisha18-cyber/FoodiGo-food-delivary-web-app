@@ -9,6 +9,8 @@ FoodiGo is a food-ordering and delivery application built with Next.js. Customer
 - Cart drawer and dedicated cart page, with an order summary.
 - Checkout at `/user/checkout`, plus customer order history.
 - Cash on Delivery order flow and Razorpay payment APIs.
+- Database-based customer notifications for order and payment updates.
+- Notification bell with unread count, notification dropdown, and read/read-all actions.
 - Admin pages for products, categories, product options, sliders, users, delivery areas, and dashboard analytics.
 - Protected customer and admin areas using the existing JWT authentication flow.
 - Responsive interface styled with Roboto.
@@ -109,11 +111,41 @@ API route handlers are in `src/app/api` and use the Next.js App Router. Main rou
 - `/api/cart/*` — create, retrieve, update, and delete cart items.
 - `/api/orders/cod` and `/api/user/orders` — COD order creation and customer orders.
 - `/api/payment/create-order`, `/api/payment/verify`, and `/api/payment/reconcile` — Razorpay payment flow.
+- `/api/notification/all`, `/api/notification/read/[id]`, and `/api/notification/read-all` — authenticated customer notifications.
+- `/api/admin/orders/[id]/status` — protected admin order-status updates and status notifications.
 - `/api/admin/*` — admin dashboard and catalog, user, and profile operations.
 - `/api/delivery-area/*` — delivery-area management and availability checks.
 - `/api/productOption/details/[productId]` and `/api/slider/active` — public product-option and active-slider data.
 
 Protected handlers use the project's JWT verification helpers and database models. Order totals and payment status should be validated by the server; do not rely on client-submitted totals.
+
+## Notification System
+
+FoodiGo stores customer notifications in MongoDB. Notifications are created automatically after successful order and payment operations; the frontend does not create order or payment notifications.
+
+Automatic notification events include:
+
+- COD order placed
+- Razorpay payment successful
+- Razorpay order placed
+- Order confirmed
+- Order preparing
+- Out for delivery
+- Delivered
+- Cancelled
+
+Notification records include a unique event key. The event key prevents duplicate notifications when an API is retried or an order status is updated repeatedly.
+
+The customer notification UI is available in the user dashboard header:
+
+- Bell icon with unread count
+- Notification dropdown
+- Read/unread styling
+- Mark a notification as read
+- Mark all notifications as read
+- Links for order-related notifications to `/user/orders`
+
+Notification Redux state is registered under `notificationstore`. It provides notifications, unread count, loading/error state, pagination, and read-action state.
 
 ## Project Structure
 
